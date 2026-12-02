@@ -1,15 +1,14 @@
 # Loomoya IDE
 
-> 桌面壳、编辑器扩展与 LSP 接入。
+> 编辑器扩展与 LSP 接入。
 
-这个仓库登记 Loomoya 桌面端与编辑器侧的公开问题。判断逻辑只有一份，在 CLI / LSP server 里，
+这个仓库登记 Loomoya 编辑器侧的公开问题。判断逻辑只有一份，在 CLI / LSP server 里，
 编辑器侧是薄客户端：不复制规则引擎，只连 `loomoya lsp` 拿诊断、把命令转给 CLI。
 
 ## 组成
 
 | 端 | 形态 | 说明 |
 | --- | --- | --- |
-| 桌面壳 | 可双击启动的本地应用 | 包装本地控制台，默认只绑 `127.0.0.1` |
 | VS Code 扩展 | 薄客户端 | 打开 / 修改 / 保存时对当前文件跑 active 护栏并发布诊断 |
 | JetBrains 扩展 | 薄客户端 | 同上，走 IntelliJ 平台的 LSP API（需商业版 IDE） |
 | LSP | stdio JSON-RPC | 任何支持 LSP 的编辑器都可接入 |
@@ -34,6 +33,7 @@ loomoya --version
 | | |
 | --- | --- |
 | CLI | https://github.com/loomoya/cli |
+| 桌面端 | https://github.com/loomoya/desk |
 | 云端 | https://cloud.loomoya.com |
 
 ## 反馈
