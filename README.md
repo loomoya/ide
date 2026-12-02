@@ -1,42 +1,48 @@
 # Loomoya IDE
 
-> 编辑器扩展与 LSP 接入。
+**English** | [中文](./README.zh-CN.md)
 
-这个仓库登记 Loomoya 编辑器侧的公开问题。判断逻辑只有一份，在 CLI / LSP server 里，
-编辑器侧是薄客户端：不复制规则引擎，只连 `loomoya lsp` 拿诊断、把命令转给 CLI。
+> Editor extensions and LSP integration.
 
-## 组成
+Public home for the editor side of Loomoya. The rules engine lives in exactly one place — the CLI and
+its LSP server. Editor integrations are thin clients: they do not copy the engine, they connect to
+`loomoya lsp` for diagnostics and forward commands to the CLI.
 
-| 端 | 形态 | 说明 |
+## Components
+
+| Surface | Form | Notes |
 | --- | --- | --- |
-| VS Code 扩展 | 薄客户端 | 打开 / 修改 / 保存时对当前文件跑 active 护栏并发布诊断 |
-| JetBrains 扩展 | 薄客户端 | 同上，走 IntelliJ 平台的 LSP API（需商业版 IDE） |
-| LSP | stdio JSON-RPC | 任何支持 LSP 的编辑器都可接入 |
+| VS Code extension | Thin client | Runs active guardrails on open / change / save and publishes diagnostics |
+| JetBrains extension | Thin client | Same behaviour via the IntelliJ platform LSP API (commercial IDEs) |
+| LSP | stdio JSON-RPC | Any LSP-capable editor can connect |
 
-## 前置条件
+## Prerequisites
 
 ```bash
-npm i -g loomoya-cli    # 编辑器侧依赖 loomoya 在 PATH
+npm i -g loomoya-cli    # the editor side expects loomoya on PATH
 loomoya --version
 ```
 
-若 `loomoya` 不在 PATH，可在编辑器设置里指定 `loomoya.binary` 与 `loomoya.binaryArgs`。
+If `loomoya` is not on PATH, point the extension at it with `loomoya.binary` and `loomoya.binaryArgs`.
 
-## 已知边界
+## Known limits
 
-- JetBrains 插件使用 IntelliJ 平台 LSP API，该 API 只随商业版发布，Community 版无法安装。
-- 扩展市场默认走 Open VSX；依赖 Microsoft 私有服务与账号体系的扩展（如 Copilot）不支持。
-- `didChange` 不重新摄取全仓库（避免拖慢输入），需要刷新诊断时显式触发。
+- The JetBrains plugin uses the IntelliJ platform LSP API, which ships only with commercial IDEs.
+  It cannot be installed in Community editions.
+- The extension marketplace is Open VSX by default. Extensions that depend on Microsoft's private
+  services and account system (for example Copilot) are not supported.
+- `didChange` does not re-ingest the whole repository (to keep typing responsive). Trigger a refresh
+  when you need updated diagnostics.
 
-## 相关
+## Related
 
 | | |
 | --- | --- |
 | CLI | https://github.com/loomoya/cli |
-| 桌面端 | https://github.com/loomoya/desk |
-| 云端 | https://cloud.loomoya.com |
+| Desktop | https://github.com/loomoya/desk |
+| Cloud | https://cloud.loomoya.com |
 
-## 反馈
+## Feedback
 
-- 问题与建议：在本仓库开 Issue
-- 安全问题：**不要开公开 Issue**，见 [SECURITY.md](./SECURITY.md)
+- Questions and bug reports: open an issue here
+- Security issues: **do not open a public issue**, see [SECURITY.md](./SECURITY.md)
