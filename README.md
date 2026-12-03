@@ -2,47 +2,49 @@
 
 **English** | [中文](./README.zh-CN.md)
 
-> Editor extensions and LSP integration.
+> The desktop AI IDE for Loomoya — one window for chat, plan → apply, guardrails and audit.
 
-Public home for the editor side of Loomoya. The rules engine lives in exactly one place — the CLI and
-its LSP server. Editor integrations are thin clients: they do not copy the engine, they connect to
-`loomoya lsp` for diagnostics and forward commands to the CLI.
+Loomoya IDE turns the methodology compiler into a GUI: it reads the rules your team already wrote
+(`AGENTS.md`, `.cursor/rules/*.mdc`, `SKILL.md`, …), compiles them into runnable assets, and then
+makes the assistant answer *inside* those rules — every change is pre-checked by the guardrails
+that are `active`, every reply has to cite its source, and every action is written to the audit log.
 
-## Components
+## Download
 
-| Surface | Form | Notes |
+See [Releases](https://github.com/loomoya/ide/releases).
+
+| Platform | Package | Notes |
 | --- | --- | --- |
-| VS Code extension | Thin client | Runs active guardrails on open / change / save and publishes diagnostics |
-| JetBrains extension | Thin client | Same behaviour via the IntelliJ platform LSP API (commercial IDEs) |
-| LSP | stdio JSON-RPC | Any LSP-capable editor can connect |
+| macOS (Apple Silicon) | `Loomoya-IDE-*-darwin-arm64-*.dmg` | ad-hoc signed — Gatekeeper will ask you to confirm on first open |
+| Windows x64 | `Loomoya-IDE-*-win32-x64-slim-unsigned.zip` | portable, unzip and run; unsigned |
 
-## Prerequisites
+The `slim` packages do not bundle model weights. On first launch the IDE offers to download a
+local model (about 2 GB) or you can sign in to use cloud models with the free credits.
 
-```bash
-npm i -g loomoya-cli    # the editor side expects loomoya on PATH
-loomoya --version
-```
+## What's inside
 
-If `loomoya` is not on PATH, point the extension at it with `loomoya.binary` and `loomoya.binaryArgs`.
+- **Chat with citations** — answers must reference `file:line` from your methodology; uncited
+  claims are dropped rather than shown as facts.
+- **Plan → Apply** — the model only proposes a plan with diffs; writing to disk is an explicit
+  action, re-checked against active guardrails before it happens.
+- **Guardrails & audit** — `check`, `verify`, `audit`, `bench` and the review workflow are all
+  reachable from the IDE and share one engine with the CLI.
+- **Model routing** — local first, cloud when you need it; the capability contract decides what a
+  model is allowed to do, not its name.
 
-## Known limits
+## Related repositories
 
-- The JetBrains plugin uses the IntelliJ platform LSP API, which ships only with commercial IDEs.
-  It cannot be installed in Community editions.
-- The extension marketplace is Open VSX by default. Extensions that depend on Microsoft's private
-  services and account system (for example Copilot) are not supported.
-- `didChange` does not re-ingest the whole repository (to keep typing responsive). Trigger a refresh
-  when you need updated diagnostics.
-
-## Related
-
-| | |
+| Repository | What it is |
 | --- | --- |
-| CLI | https://github.com/loomoya/cli |
-| Desktop | https://github.com/loomoya/desk |
-| Cloud | https://cloud.loomoya.com |
+| [loomoya/cli](https://github.com/loomoya/cli) | `loomoya-cli` — the engine, MIT-licensed |
+| [loomoya/plugins](https://github.com/loomoya/plugins) | VS Code / JetBrains extensions and the LSP client |
+| [loomoya/desk](https://github.com/loomoya/desk) | Electron shell for `loomoya ui` |
 
-## Feedback
+## License
 
-- Questions and bug reports: open an issue here
-- Security issues: **do not open a public issue**, see [SECURITY.md](./SECURITY.md)
+The IDE application is proprietary; the CLI entry points and the bundled base methodology pack are
+MIT. See [LICENSE](https://github.com/loomoya/cli/blob/main/LICENSE) for the split.
+
+## Security
+
+Please report vulnerabilities privately — see [SECURITY.md](./SECURITY.md).
