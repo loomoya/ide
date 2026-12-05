@@ -38,7 +38,6 @@ local model (about 2 GB) or you can sign in to use cloud models with the free cr
 | --- | --- |
 | [loomoya/cli](https://github.com/loomoya/cli) | `loomoya-cli` — the engine, MIT-licensed |
 | [loomoya/plugins](https://github.com/loomoya/plugins) | VS Code / JetBrains extensions and the LSP client |
-| [loomoya/desk](https://github.com/loomoya/desk) | Electron shell for `loomoya ui` |
 
 ## License
 

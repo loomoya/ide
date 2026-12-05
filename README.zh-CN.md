@@ -34,7 +34,6 @@ Loomoya IDE 把方法论编译器做成图形界面：读进团队现有的规�
 | --- | --- |
 | [loomoya/cli](https://github.com/loomoya/cli) | `loomoya-cli` —— 引擎本体，MIT 开源 |
 | [loomoya/plugins](https://github.com/loomoya/plugins) | VS Code / JetBrains 扩展与 LSP 客户端 |
-| [loomoya/desk](https://github.com/loomoya/desk) | `loomoya ui` 的 Electron 桌面壳 |
 
 ## 授权
 
