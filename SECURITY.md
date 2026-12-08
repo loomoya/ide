@@ -1,25 +1,25 @@
-# 安全政策
+# Security Policy
 
-如果你发现了安全漏洞，请不要开公开 Issue，也不要在社交媒体上披露。
+If you find a security vulnerability, please do not open a public issue and do not disclose it on social media.
 
-请发送邮件至 **support@loomoya.com**，标题以 `[security]` 开头，并尽量包含：
+Email **support@loomoya.com** with a subject starting with `[security]`, and include as much of the following as possible:
 
-- 受影响的组件与版本（`loomoya --version`）
-- 复现步骤或最小样例
-- 影响范围与你的初步判断
-- 你希望如何被致谢（可选）
+- The affected component and version (`loomoya --version`)
+- Reproduction steps or a minimal example
+- Impact and your initial assessment
+- How you would like to be credited (optional)
 
-我们会在收到后尽快确认，并在修复发布后同步说明。请给我们合理的修复时间，在此之前不要公开细节。
+We will confirm receipt as soon as we can and follow up once a fix is released. Please give us reasonable time to address the issue, and do not disclose details publicly before then.
 
-## 特别关注的类型
+## Areas of particular interest
 
-- 抽取出的命令被当作可执行输入（供应链风险）
-- 本地控制台与 LSP 服务的越权访问
-- 审计日志或方法论包中的敏感信息泄漏
-- 依赖项与构建产物中的已知漏洞
+- Extracted commands treated as executable input (supply chain risk)
+- Unauthorized access to the local console and LSP services
+- Sensitive information leakage in audit logs or methodology packages
+- Known vulnerabilities in dependencies or build artifacts
 
-## 不在范围内
+## Out of scope
 
-- 依赖方（npm、Cloudflare、GitHub 等）自身的服务问题
-- 单纯的版本号或 Banner 信息泄露
-- 需要物理接触设备的问题
+- Service issues in third-party dependencies (npm, Cloudflare, GitHub, etc.)
+- Version-number or banner disclosure alone
+- Issues that require physical access to the device

@@ -1,54 +1,54 @@
-name: IDE 问题
-description: 桌面壳、VS Code / JetBrains 扩展或 LSP 接入异常
+name: IDE issue
+description: Problems with the desktop shell, the VS Code / JetBrains extension, or LSP integration
 title: "[IDE] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        请先确认 `loomoya --version` 能正常执行，编辑器问题多数源于 CLI 不在 PATH。
+        Please make sure `loomoya --version` runs correctly first — most editor problems come from the CLI not being on your PATH.
 
   - type: dropdown
     id: surface
     attributes:
-      label: 涉及端
+      label: Affected surface
       options:
-        - 桌面壳
-        - VS Code 扩展
-        - JetBrains 扩展
-        - LSP 接入
-        - 不确定
+        - Desktop shell
+        - VS Code extension
+        - JetBrains extension
+        - LSP integration
+        - Not sure
     validations:
       required: true
 
   - type: textarea
     id: what-happened
     attributes:
-      label: 发生了什么
-      placeholder: 期望 …，实际 …
+      label: What happened
+      placeholder: Expected …, actual …
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: 复现步骤
+      label: Steps to reproduce
     validations:
       required: true
 
   - type: input
     id: versions
     attributes:
-      label: 版本信息
-      description: `loomoya --version`、IDE 版本、扩展版本
-      placeholder: loomoya 0.3.4 / VS Code 1.95 / 扩展 0.1.0
+      label: Version information
+      description: `loomoya --version`, IDE version, extension version
+      placeholder: loomoya 0.3.4 / VS Code 1.95 / extension 0.1.0
     validations:
       required: true
 
   - type: input
     id: environment
     attributes:
-      label: 操作系统
+      label: Operating system
       placeholder: macOS 15.2 arm64
     validations:
       required: true
@@ -56,8 +56,8 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: 日志或报错
-      description: 编辑器输出面板、LSP 日志；注意去掉令牌与隐私信息
+      label: Logs or errors
+      description: Editor output panel or LSP logs; remove tokens and private information
       render: shell
     validations:
       required: false
@@ -65,7 +65,7 @@ body:
   - type: checkboxes
     id: checks
     attributes:
-      label: 确认
+      label: Confirmation
       options:
-        - label: 我已搜索过现有 Issue
+        - label: I have searched existing issues
           required: true
